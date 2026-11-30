@@ -51,6 +51,10 @@ The Makefile does not relink if nothing has changed.
 
 ### Usage
 
+A main to test can be found at the bottom of the ft_printf.c - simply remove the comments and compile.
+
+Alternatively, can also test with your own main.c on a separate file as per instructions below: 
+
 Include the header and link the library:
 
 ```c
@@ -114,11 +118,12 @@ Numbers are printed with a small **recursive base-conversion** routine: it divid
 - The C standard (ISO/IEC 9899), section on formatted output functions
 - The 42 subject for ft_printf (version 12.1)
 - Tripouille's printfTester, for comparing output with libc: https://github.com/Tripouille/printfTester
+- [Meri Vanguelova resources] https://github.com/merimirela/Meri-Vanguelova-Pdf-Resources/blob/main/ft_printf%20variadic%20functions%20guide.pdf
+- [Meri Vanguelova github] https://github.com/merimirela/Printf/blob/main/ft_printf.c
+- [Variadic Functions] https://www.computerworld.com/article/1391967/variadic-functions.html
 
 ### Use of AI
 
-- printf(3) Linux manual page
-- [Meri Vanguelova github] https://github.com/merimirela/Printf/blob/main/ft_printf.c
-- [Variadic Functions] https://www.computerworld.com/article/1391967/variadic-functions.html
+- generating of guides such as the [Variadic Functions]
 - This README was drafted with the help of an AI assistant (Claude), then reviewed and adjusted by me to match my implementation.
 - AI was used to find public reference repositories and testers to compare my output against.

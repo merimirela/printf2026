@@ -4,7 +4,7 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS = ft_utils.c
+SRCS = utils.c
 
 OBJS = $(SRCS:%.c=%.o)
 

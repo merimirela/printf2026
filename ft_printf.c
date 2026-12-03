@@ -6,7 +6,7 @@
 /*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 19:51:23 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/02 22:29:03 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:29:04 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,16 @@ static int	ft_format(va_list *ap, const char c)
 		return(ft_putstr(va_arg(*ap, char *)));
 	if (c == 'p')
 		return(ft_putptr(va_arg(*ap, void *)));
-/*
 	if (c == 'd' || c == 'i');
-		return(TODO);
+		return(ft_putnbr(va_arg(*ap, long, unsigned int, long)));
 	if (c == 'u')
-		return(TODO);
-	if (c == 'x' || c == 'X')
-		return (TODO);
+		return(ft_put_u_or_hex(*ap, unsigned int), 3);
+	if (c == 'x')
+		return(ft_put_u_or_hex(*ap, unsigned int), 0);
+	if (c == 'X')
+		return(ft_put_u_or_hex(*ap, unsigned int), 1);
 	if (c == "%")
-		return (TODO);
-*/
+		return (ft_putchar('%'));
 	return (0);
 }
 

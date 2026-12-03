@@ -6,7 +6,7 @@
 /*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:51:55 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/02 23:55:00 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/03 00:02:01 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,9 @@ int	ft_putnbr(int	n)
 		count = 1;
 		u = -(unsigned int)n;
 	}
-	ret = ft_putnbr_base(u, "0123456789", 10)
+	ret = ft_putnbr_base(u, "0123456789", 10);
+	if (ret < 0)
+		return (-1);
 	return (count + ret);
 }
 

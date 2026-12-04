@@ -6,7 +6,7 @@
 /*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 19:51:23 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/04 21:08:22 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:34:41 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,20 +39,25 @@ int	ft_printf(const char *format, ...)
 	va_list	ap;
 	long	i;
 	long	len;
+	long	ret;
 
 	i = 0;
 	len = 0;
+	ret = 0;
 	if (!format)
 		return (-1);
 	va_start(ap, format);
-	while (format[i] != '\0')
+	while (format[i] != '\0' && ret >= 0)
 	{
 		if (format[i] == '%' && format[i + 1] != '\0')
-			len = len + ft_format(&ap, format[++i]);
+			ret = ft_format(&ap, format[++i]);
 		else
-			len = len + ft_putchar(format[i]);
+			ret = ft_putchar(format[i]);
+		len = len + ret;
 		i++;
 	}
 	va_end(ap);
+	if (ret < 0)
+		return (-1);
 	return (len);
 }

@@ -6,30 +6,30 @@
 /*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 19:51:23 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/03 22:29:04 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:14:46 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-//#include <stdarg.h>  
+#include <stdarg.h>  
 #include "ft_printf.h"
 
 static int	ft_format(va_list *ap, const char c)
 {
 	if (c == 'c')
-		return(ft_putchar(va_arg(*ap, int)));
+		return (ft_putchar(va_arg(*ap, int)));
 	if (c == 's')
-		return(ft_putstr(va_arg(*ap, char *)));
+		return (ft_putstr(va_arg(*ap, char *)));
 	if (c == 'p')
-		return(ft_putptr(va_arg(*ap, void *)));
-	if (c == 'd' || c == 'i');
-		return(ft_putnbr(va_arg(*ap, long, unsigned int, long)));
+		return (ft_putptr(va_arg(*ap, void *)));
+	if (c == 'd' || c == 'i')
+		return (ft_putnbr_base(va_arg(*ap, int), "0123456789", 10));
 	if (c == 'u')
-		return(ft_put_u_or_hex(*ap, unsigned int), 3);
+		return (ft_put_u_or_hex(va_arg (*ap, unsigned int), 3));
 	if (c == 'x')
-		return(ft_put_u_or_hex(*ap, unsigned int), 0);
+		return (ft_put_u_or_hex(va_arg (*ap, unsigned int), 0));
 	if (c == 'X')
-		return(ft_put_u_or_hex(*ap, unsigned int), 1);
-	if (c == "%")
+		return (ft_put_u_or_hex(va_arg (*ap, unsigned int), 1));
+	if (c == '%')
 		return (ft_putchar('%'));
 	return (0);
 }
